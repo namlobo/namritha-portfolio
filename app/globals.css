@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #020406;
+  --surface: #080e14;
+  --navy: #0b1f3a;
+  --cyan: #3de0ff;
+  --teal: #14b8a6;
+  --phosphor: #4ade80;
+  --text: #d6e4ec;
+  --muted: #6b8294;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #020406;
+  background-image:
+    radial-gradient(ellipse 62% 44% at 78% 18%, rgba(12, 54, 74, 0.34), transparent 64%),
+    radial-gradient(ellipse 54% 40% at 18% 48%, rgba(10, 32, 60, 0.32), transparent 64%),
+    radial-gradient(ellipse 58% 38% at 74% 82%, rgba(10, 48, 54, 0.24), transparent 64%),
+    linear-gradient(
+      175deg,
+      #020305 0%,
+      #020508 26%,
+      #05111b 52%,
+      #03080e 76%,
+      #020305 100%
+    );
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.jewel-case-card {
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+.jewel-case-card:hover {
+  transform: translateY(-6px) rotateX(1deg) rotateY(-2deg);
+  border-color: rgba(61, 224, 255, 0.85);
+  box-shadow: 0 0 24px -8px rgba(61, 224, 255, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jewel-case-card {
+    transition: none;
+  }
+}
+
+/* Fixed 24px dotted grid across the entire viewport */
+.dot-grid-layer {
+  background-image: radial-gradient(
+    circle,
+    rgba(61, 224, 255, 0.11) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+/* Very subtle scanline texture */
+.scanline-layer {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.08) 3px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  opacity: 0.14;
+}
+
+/* Soft edge vignette */
+.crt-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 64%,
+    rgba(3, 6, 10, 0.52) 100%
+  );
+}
+
+/* Subtle shifting cyan -> teal -> green hover sheen for non-terminal cards & links */
+@keyframes trippyShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.trippy-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.trippy-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    120deg,
+    rgba(61, 224, 255, 0.35),
+    rgba(20, 184, 166, 0.32),
+    rgba(74, 222, 128, 0.32),
+    rgba(61, 224, 255, 0.35)
+  );
+  background-size: 260% 260%;
+  opacity: 0;
+  transition: opacity 320ms ease;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.trippy-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 30% 20%,
+    rgba(61, 224, 255, 0.08),
+    rgba(20, 184, 166, 0.06) 45%,
+    rgba(74, 222, 128, 0.04) 75%,
+    transparent 100%
+  );
+  background-size: 200% 200%;
+  opacity: 0;
+  transition: opacity 320ms ease;
+  pointer-events: none;
+}
+
+.trippy-card:hover::before,
+.trippy-card:focus-within::before {
+  opacity: 1;
+  animation: trippyShift 6s ease infinite;
+}
+
+.trippy-card:hover::after,
+.trippy-card:focus-within::after {
+  opacity: 1;
+  animation: trippyShift 8s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trippy-card:hover::before,
+  .trippy-card:hover::after,
+  .trippy-card:focus-within::before,
+  .trippy-card:focus-within::after {
+    animation: none;
+  }
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05080a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #142433;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1f3c52;
+}
+
+::selection {
+  background: rgba(61, 224, 255, 0.25);
+  color: #d6e4ec;
+}

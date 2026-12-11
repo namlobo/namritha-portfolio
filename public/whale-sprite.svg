@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 24" shape-rendering="crispEdges">
+  <!-- Decorative pixel whale mascot -->
+  <!-- Spout -->
+  <rect x="11" y="2" width="2" height="1" fill="#4ADE80"/>
+  <rect x="15" y="2" width="2" height="1" fill="#3DE0FF"/>
+  <rect x="13" y="3" width="2" height="3" fill="#3DE0FF"/>
+  <!-- Dorsal & Head -->
+  <rect x="8" y="6" width="13" height="2" fill="#3DE0FF"/>
+  <rect x="5" y="8" width="17" height="3" fill="#3DE0FF"/>
+  <rect x="4" y="11" width="19" height="3" fill="#14B8A6"/>
+  <!-- Belly -->
+  <rect x="5" y="14" width="16" height="3" fill="#0F766E"/>
+  <rect x="7" y="17" width="12" height="2" fill="#0B1F3A"/>
+  <!-- Belly stripes -->
+  <rect x="7" y="15" width="1" height="2" fill="#3DE0FF" opacity="0.6"/>
+  <rect x="10" y="15" width="1" height="2" fill="#3DE0FF" opacity="0.6"/>
+  <rect x="13" y="15" width="1" height="2" fill="#3DE0FF" opacity="0.6"/>
+  <!-- Eye -->
+  <rect x="7" y="10" width="2" height="2" fill="#05080A"/>
+  <rect x="7" y="10" width="1" height="1" fill="#D6E4EC"/>
+  <!-- Fin -->
+  <rect x="12" y="14" width="3" height="2" fill="#3DE0FF"/>
+  <rect x="13" y="16" width="3" height="1" fill="#14B8A6"/>
+  <!-- Tail -->
+  <rect x="23" y="11" width="2" height="3" fill="#14B8A6"/>
+  <rect x="25" y="10" width="2" height="4" fill="#3DE0FF"/>
+  <rect x="27" y="8" width="3" height="2" fill="#3DE0FF"/>
+  <rect x="27" y="14" width="3" height="2" fill="#14B8A6"/>
+  <!-- Bubbles -->
+  <rect x="1" y="9" width="1" height="1" fill="#3DE0FF" opacity="0.7"/>
+  <rect x="2" y="6" width="1" height="1" fill="#4ADE80" opacity="0.6"/>
+</svg>
